@@ -1048,3 +1048,14 @@ test('규격이 허락하지 않은 필드는 바꾸지 않는다', () => {
   assert.deepEqual(pick(projectile, PROJECTILE_KEEP), projectileBefore2)
   assert.deepEqual(pick(p2, ENTITY_KEEP), playerBefore2)
 })
+
+test('적의 무적도 플레이어 공격보다 먼저 줄어, 0 이 되는 프레임에 맞는다', () => {
+  const world = makeWorld()
+  const player = addPlayer(world)
+  const enemy = addEnemy(world, 'grunt', { invuln: DT })
+  player.attack = makeAttack(boxInside(enemy))
+  step(world)
+  assert.equal(enemy.invuln, 0)
+  assert.equal(enemy.hp, ENEMIES.grunt.hp - 10)
+  assert.deepEqual(player.attack.hitIds, [enemy.id])
+})
