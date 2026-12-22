@@ -2,7 +2,7 @@
   "tsk": "2.4",
   "order": "3c9b73ee-98a7-4f26-ba75-8488fa9f4c82",
   "api_base": "https://d-flow-eight.vercel.app",
-  "phase": "design",
+  "phase": "refactor",
   "model": "sonnet",
   "baseline": {
     "failures": 0,
@@ -11,7 +11,23 @@
     "note": "npm test 는 Node 22 에서 node --test tests/ 가 폴더를 못 받아 기존부터 실패(1.1 package.json)"
   },
   "last": {
-    "phase": "claim",
-    "event": "claim.ok"
+    "phase": "refactor",
+    "event": "refactor.ok"
+  },
+  "build": {
+    "commit": "324d2d0",
+    "tests": 114,
+    "failures": 0
+  },
+  "verify": {
+    "tests": 114,
+    "failures": 0,
+    "mutations": "25/25",
+    "browser": "preview.html 확인: 콘솔 오류 0, 요청 6건 전부 127.0.0.1"
+  },
+  "refactor": {
+    "commit": "3dc867b",
+    "tests": 114,
+    "failures": 0
   }
 }
