@@ -234,11 +234,11 @@ test('T3 투사체 크기·속도·방향·시작 위치·damage·id', () => {
     run(world, 120)
     const p = world.projectiles[0]
     near(p.x, e.x + facing * 14)
-    assert.deepEqual([p.y, p.vx, p.vy, p.w, p.h, p.damage, p.dead], [GROUND_Y - 30, facing * 180, 0, 10, 10, ENEMIES.thrower.projectileDamage, false])
+    assert.deepEqual([p.y, p.vx, p.vy, p.w, p.h, p.damage, p.dead], [GROUND_Y - 44, facing * 180, 0, 10, 10, ENEMIES.thrower.projectileDamage, false])
     const x0 = p.x
     run(world, 1)
     near(p.x, x0 + facing * 3)
-    assert.equal(p.y, GROUND_Y - 30)
+    assert.equal(p.y, GROUND_Y - 44)
     run(world, 119)
     assert.equal(new Set(world.projectiles.map((q) => q.id)).size, world.projectiles.length)
     assert.ok(world.projectiles.length >= 1)
@@ -424,7 +424,7 @@ test('B6 2페이즈 행동마다 투사체 3발과 throw, 1페이즈에는 없�
   const shots = two.world.projectiles
   assert.deepEqual(shots.map((p) => p.vy), [-60, 0, 60])
   for (const p of shots) {
-    assert.deepEqual([p.x, p.y, p.vx, p.w, p.h, p.damage, p.dead], [370, GROUND_Y - 30, -180, 10, 10, ENEMIES.boss.damage, false])
+    assert.deepEqual([p.x, p.y, p.vx, p.w, p.h, p.damage, p.dead], [370, GROUND_Y - 44, -180, 10, 10, ENEMIES.boss.damage, false])
   }
   assert.equal(new Set(shots.map((p) => p.id)).size, 3)
   assert.equal(events(two.world, 'throw').length, 1)

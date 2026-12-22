@@ -22,6 +22,7 @@
 - 상자 `{ x, y, w, h }` 는 월드 좌표이고 (x, y)는 **왼쪽 위**다.
 - 엔티티의 (x, y)는 **발 중앙**이다. 서 있는 엔티티의 y 는 지면 y(300)다.
   - 엔티티의 몸 상자: `{ x: e.x - e.w / 2, y: e.y - e.h, w: e.w, h: e.h }`
+  - 앉은(`state` 가 `crouch`) 플레이어의 몸 상자는 높이만 `PLAYER.crouchH`(36)다. `h` 필드는 바꾸지 않는다.
 - 투사체의 (x, y)는 **중심**이다.
   - 투사체의 상자: `{ x: p.x - p.w / 2, y: p.y - p.h / 2, w: p.w, h: p.h }`
 - `facing` 1 은 오른쪽, -1 은 왼쪽을 본다.
@@ -176,6 +177,7 @@
 | `PLAYER.lives` | 3 | 목숨 |
 | `PLAYER.w` | 28 | 플레이어 너비 |
 | `PLAYER.h` | 56 | 플레이어 높이 |
+| `PLAYER.crouchH` | 36 | 앉은 플레이어의 몸 상자 높이 |
 | `PLAYER.speed` | 140 | 이동 속도(px/초) |
 | `PLAYER.jumpSpeed` | -420 | 점프 시작 vy(px/초) |
 | `GRAVITY` | 1200 | 중력(px/초²) |

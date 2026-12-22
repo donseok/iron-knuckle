@@ -29,7 +29,8 @@ const REMOVE_TIME = 0.6
 /** up 은 발(y)에서 상자 세로 중심까지의 높이 */
 const GRUNT = Object.freeze({ reach: 36, windup: 0.4, active: 0.1, recovery: 1.0, w: 24, h: 16, up: 30, knockback: 120 })
 const THROWER = Object.freeze({ near: 180, far: 240, speed: 60, period: 2.0 })
-const SHOT = Object.freeze({ size: 10, speed: 180, up: 30, spread: 60 })
+/** up 은 발(y)에서 투사체 중심까지의 높이. 39~49 를 지나므로 앉으면(PLAYER.crouchH 36) 머리 위로 지나간다 */
+const SHOT = Object.freeze({ size: 10, speed: 180, up: 44, spread: 60 })
 const BOSS = Object.freeze({ interval: 2.0, fastInterval: 1.3, windup: 0.8 })
 const BOSS_MOVES = Object.freeze({
   charge: Object.freeze({ duration: 0.8, speed: 220, w: 30, h: 60, up: 40, knockback: 260, state: 'walk', next: 'slam' }),

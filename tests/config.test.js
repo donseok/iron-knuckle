@@ -14,7 +14,7 @@ test('화면·좌표 상수가 규격 값과 같다', () => {
 
 test('플레이어 기본 수치가 규격 값과 같다', () => {
   assert.deepEqual(config.PLAYER, {
-    hp: 100, lives: 3, w: 28, h: 56, speed: 140, jumpSpeed: -420,
+    hp: 100, lives: 3, w: 28, h: 56, crouchH: 36, speed: 140, jumpSpeed: -420,
   })
   assert.equal(config.GRAVITY, 1200)
 })

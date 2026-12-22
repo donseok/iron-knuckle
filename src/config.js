@@ -19,6 +19,8 @@ export const PLAYER = Object.freeze({
   lives: 3,
   w: 28,
   h: 56,
+  /** 앉았을 때(state 가 crouch) 몸 상자의 높이. 판정(2.3)과 그리기(2.4)가 같이 쓴다 */
+  crouchH: 36,
   /** 걷기 속도(px/초) */
   speed: 140,
   /** 점프 시작 vy(px/초). 위로 뛰므로 음수 */
