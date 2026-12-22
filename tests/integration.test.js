@@ -213,13 +213,19 @@ test('항목2 월드 양끝: 왼쪽 14, 오른쪽 3186 에서 더 나가지 않�
   }
 })
 
+/** 플레이어 몸에 멈춰 있는 투사체를 놓아 다음 갱신에 맞게 한다 */
+function dropShot(world, id) {
+  const p = world.player
+  world.projectiles.push({ id, x: p.x, y: p.y - 30, vx: 0, vy: 0, w: 10, h: 10, damage: 6, dead: false })
+}
+
 test('항목2 점프 중 피격: hurt 로 바뀌었다가 착지해 idle 로 돌아온다', () => {
   const world = arena(200, enemy('boss', 900))
   tick(world, { ...INPUT, jumpPressed: true })
   for (let i = 0; i < 5; i++) tick(world)
   const p = world.player
   assert.ok(p.y < GROUND_Y)
-  world.projectiles.push({ id: 9001, x: p.x, y: p.y - 30, vx: 0, vy: 0, w: 10, h: 10, damage: 6, dead: false })
+  dropShot(world, 9001)
   assert.equal(tick(world), 1)
   assert.equal(p.state, 'hurt')
   for (let i = 0; i < 120; i++) tick(world)
@@ -232,7 +238,7 @@ test('항목2 공격 중 피격: 진행하던 펀치가 취소된다', () => {
   tick(world, { ...INPUT, punchPressed: true })
   const p = world.player
   assert.ok(p.attack)
-  world.projectiles.push({ id: 9002, x: p.x, y: p.y - 30, vx: 0, vy: 0, w: 10, h: 10, damage: 6, dead: false })
+  dropShot(world, 9002)
   assert.equal(tick(world), 1)
   assert.equal(p.attack, null)
   assert.equal(p.state, 'hurt')
@@ -254,9 +260,11 @@ function assertFresh(world) {
   )
 }
 
+/** title 에서 Enter 를 눌러 시작한 게임 */
+const startedGame = () => stepGame(newGame(), inp({ startPressed: true }), DT)
+
 test('항목5 gameover → Enter 를 3번 이어도 매번 새 게임이다', () => {
-  let world = newGame()
-  world = stepGame(world, inp({ startPressed: true }), DT)
+  let world = startedGame()
   for (let round = 0; round < 3; round++) {
     world.player.x = 300
     for (let i = 0; i < 5400 && world.status === 'playing'; i++) {
@@ -270,8 +278,7 @@ test('항목5 gameover → Enter 를 3번 이어도 매번 새 게임이다', ()
 })
 
 test('항목5 clear → Enter 를 3번 이어도 매번 새 게임이고 다시 clear 된다', () => {
-  let world = newGame()
-  world = stepGame(world, inp({ startPressed: true }), DT)
+  let world = startedGame()
   for (let round = 0; round < 3; round++) {
     const bot = createBot()
     bot(world) // 첫 입력(Enter)은 이미 playing 이라 버린다
