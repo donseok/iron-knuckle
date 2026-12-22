@@ -2,7 +2,7 @@
   "tsk": "2.4",
   "order": "3c9b73ee-98a7-4f26-ba75-8488fa9f4c82",
   "api_base": "https://d-flow-eight.vercel.app",
-  "phase": "reported",
+  "phase": "merged",
   "model": "sonnet",
   "baseline": {
     "failures": 0,
@@ -11,8 +11,8 @@
     "note": "npm test 는 Node 22 에서 node --test tests/ 가 폴더를 못 받아 기존부터 실패(1.1 package.json)"
   },
   "last": {
-    "phase": "report",
-    "event": "done.ok"
+    "phase": "merge",
+    "event": "merge.ok"
   },
   "build": {
     "commit": "324d2d0",
