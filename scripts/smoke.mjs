@@ -307,7 +307,7 @@ async function runSmoke(options, chromePath, profileDir, resources, log) {
         await send('Page.navigate', { url })
         await loaded
       },
-      /** 게임 상태의 복제본({ world, audio, steps, frames }) */
+      /** 게임 상태의 복제본({ world, audio, steps, frames, draws }) */
       snap: () => evaluate('window.__game.snapshot()'),
       /** cond(문자열 식, 변수 s = snapshot)가 참이 될 때까지 기다린다. { ok, s } */
       waitFor: (cond, timeoutMs = 5000) => evaluate(`new Promise((resolve) => {
