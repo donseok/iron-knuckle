@@ -56,6 +56,7 @@
 - `box`: 공격 판정 상자(월드 좌표, 왼쪽 위 기준). 공격하는 쪽이 매 프레임 자기 위치에 맞게 갱신한다.
 - `damage`: 맞힌 대상의 hp 에서 뺄 값.
 - `knockback`: 맞은 대상에게 줄 수평 속도의 크기(px/초). 방향은 공격자의 `facing` 이다.
+  공격 상자는 공격자의 몸 앞에 붙으므로, 맞은 대상은 공격자 반대쪽으로 밀린다.
 - `active`: 이번 프레임에 판정이 살아 있는지. 휘두르는 앞뒤 동작 동안은 `false` 다.
 - `hitIds`: 이 공격에 이미 맞은 엔티티의 `id` 배열.
 
@@ -146,13 +147,14 @@
 |---|---|
 | 2.1 `updatePlayer` | `player` 의 `x`, `y`, `vx`, `vy`, `facing`, `state`(`hurt`·`down` 으로 바꾸는 일 제외), `stateTime`, `attack`(만들기·`box`·`active` 갱신·지우기). events 에 `punch`·`kick`·`jump` 추가 |
 | 2.2 `updateEnemies` | 적의 `x`, `y`, `vx`, `vy`, `facing`, `state`(`hurt`·`down` 으로 바꾸는 일 제외), `stateTime`, `attack`. `enemies` 에 추가·제거, `projectiles` 에 추가·이동·제거, `bossSpawned`. events 에 `throw`·`bossSpawn` 추가 |
-| 2.3 `resolveCombat` | 모든 entity 의 `hp`, `invuln`, `dead`. 맞은 entity 의 `state`(`hurt`·`down`), `stateTime = 0`, 넉백 `vx`. `attack.hitIds`, `projectile.dead`. world 의 `score`, `lives`, `status`(`clear`·`gameover` 로). events 에 `hit`·`playerHurt`·`enemyDown`·`clear`·`gameover` 추가 |
+| 2.3 `resolveCombat` | 모든 entity 의 `hp`, `invuln`, `dead`. 맞은 entity 의 `state`(`hurt`·`down`), `stateTime = 0`, 넉백 `vx`, `attack = null`(진행 중이던 공격 취소). `attack.hitIds`, `projectile.dead`. world 의 `score`, `lives`, `status`(`clear`·`gameover` 로). events 에 `hit`·`playerHurt`·`enemyDown`·`clear`·`gameover` 추가 |
 | 2.4 `drawWorld`·`playEvents` | 없음(읽기만) |
 | 3.1 게임 루프 | `world.player`(`createPlayer()` 로), `status`(`title`·`playing`·`paused` 사이), `cameraX`, `time`, events 비우기 |
 
 ### 책임 보충
 
 - 피격 시 `state`(`hurt`, `down`), `stateTime = 0`, 넉백 `vx`, `attack.hitIds`, `projectile.dead` 는 2.3 이 바꾼다.
+  맞은 entity 가 하던 공격도 2.3 이 지운다(`attack = null`). boss 는 `hp` 만 줄고 넉백·`hurt`·공격 취소가 없다.
 - `hurt` 에서 복귀하는 일은 플레이어는 2.1, 적은 2.2 가 맡는다.
 - `windup` 은 적이 공격하기 전에 멈춰 서는 준비 동작이다(grunt 0.4초, boss 0.8초). 2.2 가 넣고, 2.4 가 예고 동작을 그릴 때 읽는다. 플레이어는 쓰지 않는다.
 - `stateTime` 은 플레이어는 2.1, 적은 2.2 가 늘린다. `world.time` 은 3.1 이 늘린다.
