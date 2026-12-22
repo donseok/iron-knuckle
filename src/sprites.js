@@ -74,8 +74,6 @@ const player = {
     '.....KKKK....KKKK',
     '.............KKKKK',
   ])],
-}
-Object.assign(player, {
   crouch: [P([
     '.........YYYYYY',
     '.......YYYYYYYYYY',
@@ -165,7 +163,7 @@ Object.assign(player, {
     '......GGGbbbbbbbbkbbbbbbKKKK',
     '.........bbbbbbbbbbbbbbbbKK',
   ])],
-})
+}
 
 // ── grunt: 네모 머리의 회녹색 운반 로봇 ───────────────────────
 const G = (...parts) => frame(20, ...parts)

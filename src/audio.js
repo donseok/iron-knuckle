@@ -41,10 +41,15 @@ let master = null
 let muted = false
 let music = null // { bus, timer, step, time }
 
+/** 자동재생 정책으로 멈춘 context 를 깨운다. 거절은 무시한다 */
+function resume() {
+  context.resume?.()?.catch?.(() => {})
+}
+
 /** 사용자 입력 뒤에 부른다. 소리를 낼 수 있으면 true */
 export function initAudio() {
   if (context) {
-    context.resume?.()?.catch?.(() => {})
+    resume()
     return true
   }
   const Context = globalThis.AudioContext ?? globalThis.webkitAudioContext
@@ -55,7 +60,7 @@ export function initAudio() {
     master.gain.value = muted ? 0 : 1
     master.connect(created.destination)
     context = created
-    context.resume?.()?.catch?.(() => {})
+    resume()
   } catch {
     master = null
     return false
