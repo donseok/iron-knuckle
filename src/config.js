@@ -30,6 +30,14 @@ export const PLAYER = Object.freeze({
 /** 중력 가속도(px/초²) */
 export const GRAVITY = 1200
 
+/** 맞은 뒤 멈춤. 플레이어(2.1)와 적(2.2)이 같은 값으로 복귀하고, 그리기(2.4)가 같은 길이로 그린다 */
+export const HURT = Object.freeze({
+  /** hurt 에서 돌아오기까지(초) */
+  time: 0.3,
+  /** hurt·down 동안 넉백 vx 를 줄이는 감속도(px/초²) */
+  decel: 600,
+})
+
 export const DAMAGE = Object.freeze({
   punch: 10,
   kick: 15,

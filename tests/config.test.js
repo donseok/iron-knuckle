@@ -19,6 +19,11 @@ test('플레이어 기본 수치가 규격 값과 같다', () => {
   assert.equal(config.GRAVITY, 1200)
 })
 
+test('피격 뒤 멈춤 수치가 플레이어와 적이 같이 쓰는 한 값이다', () => {
+  assert.deepEqual(config.HURT, { time: 0.3, decel: 600 })
+  assert.ok(Object.isFrozen(config.HURT))
+})
+
 test('공격력이 규격 값과 같다', () => {
   assert.deepEqual(config.DAMAGE, { punch: 10, kick: 15, jumpkick: 20 })
 })
@@ -46,7 +51,7 @@ test('열거 값이 규격과 같다', () => {
 })
 
 test('상수 객체는 실행 중에 바꿀 수 없다', () => {
-  for (const name of ['PLAYER', 'DAMAGE', 'ENEMIES', 'SCORE', 'KINDS', 'FACINGS', 'STATES', 'STATUSES', 'EVENT_TYPES']) {
+  for (const name of ['PLAYER', 'HURT', 'DAMAGE', 'ENEMIES', 'SCORE', 'KINDS', 'FACINGS', 'STATES', 'STATUSES', 'EVENT_TYPES']) {
     assert.ok(Object.isFrozen(config[name]), name + ' 가 얼어 있지 않다')
   }
   for (const kind of Object.keys(config.ENEMIES)) {

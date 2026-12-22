@@ -184,6 +184,8 @@
 | `PLAYER.speed` | 140 | 이동 속도(px/초) |
 | `PLAYER.jumpSpeed` | -420 | 점프 시작 vy(px/초) |
 | `GRAVITY` | 1200 | 중력(px/초²) |
+| `HURT.time` | 0.3 | hurt 에서 돌아오기까지(초). 플레이어와 적이 같이 쓴다 |
+| `HURT.decel` | 600 | hurt·down 동안 넉백 vx 를 줄이는 감속도(px/초²) |
 | `DAMAGE.punch` | 10 | 펀치 공격력 |
 | `DAMAGE.kick` | 15 | 킥 공격력 |
 | `DAMAGE.jumpkick` | 20 | 점프킥 공격력 |

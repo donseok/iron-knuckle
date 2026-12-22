@@ -1,7 +1,7 @@
 // 적·보스 AI(작업 2.2): 등장, 이동, 공격, 투사체, 제거. 규격은 docs/CONTRACT.md 가 정본이다.
 // 플레이어 값과 hp·dead·invuln·score·lives·status 는 읽기만 한다(2.3 의 몫). 난수와 벽시계를 쓰지 않는다.
 // 브라우저 전용 객체(window, document)를 쓰지 않는다 — Node 에서도 불러온다.
-import { GROUND_Y, WORLD_WIDTH, SCREEN_WIDTH, ENEMIES } from './config.js'
+import { GROUND_Y, WORLD_WIDTH, SCREEN_WIDTH, ENEMIES, HURT } from './config.js'
 import { createEntity, nextId } from './world.js'
 
 /** 등장 표: 플레이어 x 가 at 이상이 되면 한 번 등장한다 */
@@ -23,8 +23,6 @@ const SIZE = Object.freeze({
   thrower: Object.freeze({ w: 28, h: 52 }),
   boss: Object.freeze({ w: 60, h: 80 }),
 })
-const HURT_TIME = 0.3
-const HURT_DECEL = 600
 const REMOVE_TIME = 0.6
 /** up 은 발(y)에서 상자 세로 중심까지의 높이 */
 const GRUNT = Object.freeze({ reach: 36, windup: 0.4, active: 0.1, recovery: 1.0, w: 24, h: 16, up: 30, knockback: 120 })
@@ -127,10 +125,10 @@ function recover(e, brain, dt) {
   e.attack = null
   brain.phase = 'move'
   brain.timer = 0
-  const step = HURT_DECEL * dt
+  const step = HURT.decel * dt
   e.vx = Math.abs(e.vx) <= step ? 0 : e.vx - Math.sign(e.vx) * step
   move(e, dt)
-  if (e.stateTime >= HURT_TIME - EPS) setState(e, 'idle')
+  if (e.stateTime >= HURT.time - EPS) setState(e, 'idle')
 }
 
 function setState(e, state) {

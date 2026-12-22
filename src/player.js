@@ -1,16 +1,12 @@
 // 플레이어 조작(작업 2.1): 이동, 점프, 앉기, 공격. 규격은 docs/CONTRACT.md 가 정본이다.
 // 키보드를 직접 읽지 않고 input 인자만 쓴다. hp·score·lives·invuln 은 바꾸지 않는다(2.3 의 몫).
 // 브라우저 전용 객체(window, document)를 쓰지 않는다 — Node 에서도 불러온다.
-import { GROUND_Y, WORLD_WIDTH, PLAYER, GRAVITY, DAMAGE } from './config.js'
+import { GROUND_Y, WORLD_WIDTH, PLAYER, GRAVITY, DAMAGE, HURT } from './config.js'
 import { createEntity, nextId } from './world.js'
 
 // ── 이 모듈이 정하는 수치(config.js 에 없는 값) ─────────────────────
 /** 시작 위치 */
 const START_X = 80
-/** hurt 에서 idle 로 돌아가기까지(초) */
-const HURT_TIME = 0.3
-/** hurt·down 동안 vx 를 줄이는 감속도(px/초²) */
-const HURT_DECEL = 600
 /** 부동소수 누적 오차를 흡수하는 여유(초). 1/60 을 여러 번 더해도 경계 프레임이 밀리지 않게 한다 */
 const EPS = 1e-9
 
@@ -42,7 +38,7 @@ export function updatePlayer(world, input, dt) {
   } else if (p.state === 'hurt') {
     p.attack = null
     slowDown(p, dt)
-    if (p.stateTime >= HURT_TIME - EPS) setState(p, onGround(p) ? 'idle' : 'jump')
+    if (p.stateTime >= HURT.time - EPS) setState(p, onGround(p) ? 'idle' : 'jump')
   } else if (p.state === 'punch' || p.state === 'kick') {
     p.vx = 0
     if (p.stateTime >= ATTACKS[p.state].duration - EPS) endAttack(p, 'idle')
@@ -121,7 +117,7 @@ function placeAttack(p) {
 
 /** hurt·down 의 미끄러짐: vx 를 0 쪽으로 서서히 줄인다 */
 function slowDown(p, dt) {
-  const step = HURT_DECEL * dt
+  const step = HURT.decel * dt
   p.vx = Math.abs(p.vx) <= step ? 0 : p.vx - Math.sign(p.vx) * step
 }
 
