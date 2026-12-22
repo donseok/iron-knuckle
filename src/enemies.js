@@ -173,9 +173,7 @@ function updateGrunt(world, e, brain, dt) {
   if (distance <= GRUNT.reach + EPS) {
     brain.phase = 'attack'
     brain.timer = 0
-    e.vx = 0
-    e.attack = null
-    return setState(e, 'idle')
+    return rest(e)
   }
   // 36 을 넘어 지나치지 않는다
   e.vx = e.facing * Math.min(ENEMIES.grunt.speed, (distance - GRUNT.reach) / dt)
@@ -185,11 +183,8 @@ function updateGrunt(world, e, brain, dt) {
 
 /** 공격 중: 준비 → 판정 → 대기 */
 function swing(e, t) {
+  if (t < GRUNT.windup - EPS || t >= GRUNT.windup + GRUNT.active - EPS) return rest(e)
   e.vx = 0
-  if (t < GRUNT.windup - EPS || t >= GRUNT.windup + GRUNT.active - EPS) {
-    e.attack = null
-    return setState(e, 'idle')
-  }
   e.attack ??= newAttack(ENEMIES.grunt.damage, GRUNT.knockback, GRUNT.w, GRUNT.h)
   placeBox(e, GRUNT.up)
   setState(e, 'punch')
@@ -249,11 +244,11 @@ function updateBoss(world, e, brain, dt) {
     return rest(e)
   }
 
+  const def = BOSS_MOVES[brain.move]
   if (brain.phase === 'windup') {
     if (brain.timer < BOSS.windup - EPS) return rest(e)
     brain.phase = 'act'
     brain.timer = 0
-    const def = BOSS_MOVES[brain.move]
     e.attack = newAttack(ENEMIES.boss.damage, def.knockback, def.w, def.h)
     if (enraged) {
       for (const vy of [-SHOT.spread, 0, SHOT.spread]) shoot(world, e, vy, ENEMIES.boss.damage)
@@ -261,7 +256,6 @@ function updateBoss(world, e, brain, dt) {
     }
   }
 
-  const def = BOSS_MOVES[brain.move]
   if (brain.timer >= def.duration - EPS) {
     brain.phase = 'cooldown'
     brain.timer = 0
