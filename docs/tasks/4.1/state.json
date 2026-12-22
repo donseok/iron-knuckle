@@ -8,10 +8,10 @@
     "tests": 257
   },
   "last": {
-    "phase": "verify",
-    "event": "verify.ok"
+    "phase": "refactor",
+    "event": "refactor.ok"
   },
-  "model": "haiku",
+  "model": "sonnet",
   "design": {
     "commit": "e6c5ecf"
   },
@@ -24,5 +24,10 @@
     "tests": 282,
     "failures": 0,
     "mutations": "14/14 (33 variants)"
+  },
+  "refactor": {
+    "commit": "2624275",
+    "tests": 282,
+    "failures": 0
   }
 }
