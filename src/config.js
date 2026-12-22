@@ -1,0 +1,57 @@
+// 게임 전체가 공유하는 상수. 값을 바꾸면 docs/CONTRACT.md 의 「기본 수치」 표도 같이 바꾼다(tests/contract.test.js 가 대조한다).
+// 브라우저 전용 객체(window, document)를 쓰지 않는다 — Node 에서도 불러온다.
+
+// ── 화면과 좌표 ──────────────────────────────────────────────
+// x 는 오른쪽, y 는 아래쪽이 양수. 단위는 px, 속도는 px/초.
+export const SCREEN_WIDTH = 640
+export const SCREEN_HEIGHT = 360
+/** 고정 시간 간격(초) */
+export const DT = 1 / 60
+/** 지면의 y. 엔티티의 (x, y)는 발 중앙이므로 서 있는 엔티티의 y 가 이 값이다 */
+export const GROUND_Y = 300
+export const WORLD_WIDTH = 3200
+/** cameraX 의 최댓값(0~2560). 화면 x = 월드 x - cameraX */
+export const CAMERA_MAX_X = WORLD_WIDTH - SCREEN_WIDTH
+
+// ── 기본 수치 ────────────────────────────────────────────────
+export const PLAYER = Object.freeze({
+  hp: 100,
+  lives: 3,
+  w: 28,
+  h: 56,
+  /** 걷기 속도(px/초) */
+  speed: 140,
+  /** 점프 시작 vy(px/초). 위로 뛰므로 음수 */
+  jumpSpeed: -420,
+})
+
+/** 중력 가속도(px/초²) */
+export const GRAVITY = 1200
+
+export const DAMAGE = Object.freeze({
+  punch: 10,
+  kick: 15,
+  jumpkick: 20,
+})
+
+export const ENEMIES = Object.freeze({
+  grunt: Object.freeze({ hp: 30, speed: 70, damage: 8 }),
+  thrower: Object.freeze({ hp: 20, projectileDamage: 6 }),
+  boss: Object.freeze({ hp: 300, damage: 15 }),
+})
+
+/** 적을 처치했을 때 얻는 점수 */
+export const SCORE = Object.freeze({
+  grunt: 100,
+  thrower: 150,
+  boss: 2000,
+})
+
+// ── 열거 값 ──────────────────────────────────────────────────
+export const KINDS = Object.freeze(['player', 'grunt', 'thrower', 'boss'])
+export const FACINGS = Object.freeze([1, -1])
+export const STATES = Object.freeze(['idle', 'walk', 'jump', 'crouch', 'punch', 'kick', 'jumpkick', 'hurt', 'down'])
+export const STATUSES = Object.freeze(['title', 'playing', 'paused', 'clear', 'gameover'])
+export const EVENT_TYPES = Object.freeze([
+  'punch', 'kick', 'jump', 'throw', 'hit', 'playerHurt', 'enemyDown', 'bossSpawn', 'clear', 'gameover',
+])

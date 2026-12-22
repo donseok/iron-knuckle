@@ -1,0 +1,13 @@
+{
+  "name": "iron-knuckle",
+  "version": "0.1.0",
+  "private": true,
+  "description": "아이언 너클: 열연공장 대소동 — 열연공장 배경의 오리지널 횡스크롤 격투 액션 웹게임 (HTML5 Canvas + JavaScript)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}
