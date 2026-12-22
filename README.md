@@ -32,6 +32,6 @@ tests/
 npm test
 ```
 
-`node --test tests/` 를 실행한다. 설치할 의존성은 없다.
+`node --test` 를 실행한다(Node 가 `tests/*.test.js` 를 찾는다). 설치할 의존성은 없다.
 `tests/contract.test.js` 는 `src/config.js` 의 수치가 `docs/CONTRACT.md` 의 「기본 수치」 표와 같은지 대조하므로,
 수치를 바꿀 때는 두 곳을 함께 바꾼다.
