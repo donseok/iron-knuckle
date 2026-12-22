@@ -8,6 +8,8 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test tests/"
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/",
+    "smoke": "node scripts/smoke.mjs"
   }
 }
