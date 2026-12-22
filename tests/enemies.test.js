@@ -313,6 +313,19 @@ test('B2 적이 남아 있거나 x<2800 이면 없고, 제거 뒤에도 다시 �
   assert.equal(events(world, 'bossSpawn').length, 1)
 })
 
+test('B2b 적이 딱 한 마리만 남아 있어도 보스는 나오지 않고, 그 적이 빠진 뒤에 나온다', () => {
+  const world = clearedWorld(2800)
+  const last = addEnemy(world, 'grunt', { x: 2600 })
+  run(world, 1)
+  assert.equal(world.bossSpawned, false)
+  assert.deepEqual(world.enemies, [last])
+
+  world.enemies.length = 0
+  run(world, 1)
+  assert.equal(world.bossSpawned, true)
+  assert.equal(world.enemies.filter((e) => e.kind === 'boss').length, 1)
+})
+
 /** player x=100, 보스 x=400 (왼쪽을 본다) */
 function bossFight(hp = ENEMIES.boss.hp, x = 400, playerX = 100) {
   const world = setup(playerX)
