@@ -58,11 +58,14 @@ export function createInput() {
   return {
     keyDown(code, repeat = false) {
       if (!Object.hasOwn(KEY_MAP, code)) return
-      // 자동 반복이거나 이미 눌려 있는 키의 keydown 은 새 입력이 아니다
-      if (repeat || held.has(code)) return
+      // 이미 눌려 있는 키의 keydown 은 새 입력이 아니다
+      if (held.has(code)) return
+      const hold = HOLD.has(KEY_MAP[code])
+      // 자동 반복도 새 입력이 아니다(Pressed 는 되풀이되지 않는다). 단 hold 키는 눌림을 되살린다 —
+      // 키를 누른 채 창이 포커스를 잃었다 돌아오면 reset 으로 비워진 뒤 브라우저가 반복 keydown 만 보내기 때문이다
+      if (repeat && !hold) return
       held.add(code)
-      const action = KEY_MAP[code]
-      if (!HOLD.has(action)) pending.add(FIELD[action])
+      if (!hold) pending.add(FIELD[KEY_MAP[code]])
     },
     keyUp(code) {
       held.delete(code)

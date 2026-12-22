@@ -508,15 +508,31 @@ test('I4 Pressed 6종은 sample 한 번에서만 true 이고 계속 눌러도 �
   }
 })
 
-test('I4b 자동 반복 keydown 은 새 입력이 아니다: 포커스를 잃어 reset 된 뒤 반복이 와도 무시한다', () => {
-  for (const code of Object.keys(KEY_MAP)) {
+test('I4b Pressed 키의 자동 반복 keydown 은 새 입력이 아니다: 포커스를 잃어 reset 된 뒤 반복이 와도 무시한다', () => {
+  for (const [code, field] of Object.entries(PRESSED)) {
     const keys = createInput()
     down(keys, code)
     keys.reset() // 창이 포커스를 잃었다가 돌아왔고 키는 계속 눌려 있다
     down(keys, code, { repeat: true })
     assert.deepEqual(keys.sample(), NONE, code + ': 반복은 무시')
+    down(keys, code, { repeat: true })
+    assert.deepEqual(keys.sample(), NONE, code + ': 반복이 이어져도 무시')
     down(keys, code)
-    assert.notDeepEqual(keys.sample(), NONE, code + ': 반복 표시 없는 keydown 은 새 입력')
+    assert.deepEqual(keys.sample(), inp({ [field]: true }), code + ': 반복 표시 없는 keydown 은 새 입력')
+  }
+})
+
+test('I4c hold 키는 reset 뒤 자동 반복 keydown 으로 눌림이 되살아난다: 포커스가 돌아오면 뗐다 누르지 않아도 움직인다', () => {
+  for (const [code, field] of Object.entries(HOLD)) {
+    const keys = createInput()
+    down(keys, code)
+    keys.reset() // 창이 포커스를 잃었다가 돌아왔고 키는 계속 눌려 있다 — 브라우저는 반복 keydown 만 보낸다
+    assert.deepEqual(keys.sample(), NONE, code + ': reset 직후에는 눌려 있지 않다')
+    down(keys, code, { repeat: true })
+    assert.deepEqual(keys.sample(), inp({ [field]: true }), code + ': 반복 keydown 이 눌림을 되살린다')
+    assert.deepEqual(keys.sample(), inp({ [field]: true }), code + ': 누르고 있는 동안 계속 true')
+    up(keys, code)
+    assert.deepEqual(keys.sample(), NONE, code + ': 떼면 false')
   }
 })
 
