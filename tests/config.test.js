@@ -30,9 +30,9 @@ test('공격력이 규격 값과 같다', () => {
 
 test('적 기본 수치가 규격 값과 같다', () => {
   assert.deepEqual(config.ENEMIES, {
-    grunt: { hp: 30, speed: 70, damage: 8 },
+    grunt: { hp: 100, speed: 70, damage: 8 },
     thrower: { hp: 20, projectileDamage: 6 },
-    boss: { hp: 300, damage: 15 },
+    boss: { hp: 420, damage: 15 },
   })
 })
 

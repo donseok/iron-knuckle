@@ -1,0 +1,33 @@
+{
+  "tsk": "4.1",
+  "order": "0be918dd-edc9-4093-974e-977c3bd26c43",
+  "api_base": "https://d-flow-eight.vercel.app",
+  "phase": "reported",
+  "baseline": {
+    "failures": 0,
+    "tests": 257
+  },
+  "last": {
+    "phase": "report",
+    "event": "done.ok"
+  },
+  "model": "sonnet",
+  "design": {
+    "commit": "e6c5ecf"
+  },
+  "build": {
+    "commit": "0d56ccc",
+    "tests": 282,
+    "failures": 0
+  },
+  "verify": {
+    "tests": 282,
+    "failures": 0,
+    "mutations": "14/14 (33 variants)"
+  },
+  "refactor": {
+    "commit": "2624275",
+    "tests": 282,
+    "failures": 0
+  }
+}

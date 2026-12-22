@@ -90,3 +90,17 @@ test('S7 서 있는 프레임의 화면 크기가 몸 상자와 맞는다(높이
     }
   }
 })
+
+test('S8 grunt·boss 는 공격 예고(windup) 전용 그림이 있고 idle·punch 와 다르다. 밝은 주황을 쓴다', () => {
+  const orange = { grunt: 'O', boss: 'C' }
+  for (const [k, ch] of Object.entries(orange)) {
+    const { windup, idle, punch } = SPRITES[k].frames
+    assert.ok(windup?.length >= 1, k)
+    const shape = windup[0].join('\n')
+    assert.notEqual(shape, idle[0].join('\n'), `${k} idle`)
+    assert.notEqual(shape, punch[0].join('\n'), `${k} punch`)
+    const count = (frame) => frame.join('').split(ch).length - 1
+    assert.ok(count(windup[0]) > count(idle[0]), `${k} 주황이 늘어야 한다`)
+    assert.deepEqual([windup[0].length, windup[0][0].length], [idle[0].length, idle[0][0].length], `${k} 크기`)
+  }
+})
