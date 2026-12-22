@@ -56,6 +56,7 @@ function step(world, frames = 1) {
 }
 
 const types = (world) => world.events.map((e) => e.type)
+const countEvents = (world, type) => types(world).filter((t) => t === type).length
 const near = (a, b) => Math.abs(a - b) < 1e-9
 
 // ── 순수 함수: boxesOverlap ──────────────────────────────────
@@ -176,7 +177,7 @@ test('같은 공격이 여러 프레임 겹쳐도 피해는 한 번이다', () =
   const player = addPlayer(world, { attack: makeAttack(boxInside(grunt)) })
   step(world, 10)
   assert.equal(grunt.hp, 20)
-  assert.equal(types(world).filter((t) => t === 'hit').length, 1)
+  assert.equal(countEvents(world, 'hit'), 1)
   assert.equal(player.attack.hitIds.length, 1)
 })
 
@@ -186,7 +187,7 @@ test('같은 공격이 보스에게도 한 번만 들어간다(보스는 attack 
   addPlayer(world, { attack: makeAttack(boxInside(boss)) })
   step(world, 10)
   assert.equal(boss.hp, 290)
-  assert.equal(types(world).filter((t) => t === 'hit').length, 1)
+  assert.equal(countEvents(world, 'hit'), 1)
 })
 
 test('hitIds 에 이미 있는 대상은 맞지 않는다', () => {
@@ -209,7 +210,7 @@ test('새 공격(새 id·새 hitIds)은 같은 대상을 다시 때린다', () =
   player.attack = makeAttack(boxInside(grunt))
   step(world)
   assert.equal(grunt.hp, 10)
-  assert.equal(types(world).filter((t) => t === 'hit').length, 2)
+  assert.equal(countEvents(world, 'hit'), 2)
 })
 
 test('한 공격이 여러 적을 동시에 때린다', () => {
@@ -408,7 +409,7 @@ test('한 공격이 둘을 처치하면 점수를 합산한다', () => {
   addPlayer(world, { attack: makeAttack(boxInside(grunt)) })
   step(world)
   assert.equal(world.score, SCORE.grunt + SCORE.thrower)
-  assert.equal(types(world).filter((t) => t === 'enemyDown').length, 2)
+  assert.equal(countEvents(world, 'enemyDown'), 2)
 })
 
 test('점수는 처치 1회당 한 번만 오른다', () => {
@@ -517,7 +518,7 @@ test('같은 공격이 무적이 끝난 뒤까지 겹쳐도 한 번만 들어간
   addStriker(world, player)
   step(world, 200)
   assert.equal(player.hp, 92)
-  assert.equal(types(world).filter((t) => t === 'playerHurt').length, 1)
+  assert.equal(countEvents(world, 'playerHurt'), 1)
 })
 
 test('활성이 아니거나 변이 맞닿기만 하면 플레이어를 못 맞힌다(몸 오른쪽 끝 114)', () => {
@@ -727,7 +728,7 @@ test('한 프레임에 투사체가 둘 겹쳐도 첫 번째만 맞는다', () =
   assert.equal(player.hp, 94)
   assert.equal(first.dead, true)
   assert.equal(second.dead, false)
-  assert.equal(types(world).filter((t) => t === 'playerHurt').length, 1)
+  assert.equal(countEvents(world, 'playerHurt'), 1)
 })
 
 test('투사체도 앉은 몸 상자로 판정한다', () => {
@@ -751,7 +752,7 @@ test('적 공격이 투사체보다 먼저 처리된다', () => {
   assert.equal(player.hp, 92)
   assert.equal(player.vx, -100)
   assert.equal(p.dead, false)
-  assert.equal(types(world).filter((t) => t === 'playerHurt').length, 1)
+  assert.equal(countEvents(world, 'playerHurt'), 1)
 })
 
 // ── 목숨·gameover ────────────────────────────────────────────
@@ -835,8 +836,8 @@ test('목숨 3개는 세 번째 치명타에서 gameover 가 된다', () => {
       assert.equal(player.invuln, 0)
     }
   }
-  assert.equal(types(world).filter((t) => t === 'gameover').length, 1)
-  assert.equal(types(world).filter((t) => t === 'playerHurt').length, 3)
+  assert.equal(countEvents(world, 'gameover'), 1)
+  assert.equal(countEvents(world, 'playerHurt'), 3)
 })
 
 test('lives 는 0 아래로 내려가지 않는다', () => {
@@ -914,8 +915,8 @@ test('한 공격이 보스와 grunt 를 동시에 처치하면 배열 순서와 
     step(world)
     const name = bossFirst ? '[boss, grunt]' : '[grunt, boss]'
     assert.equal(world.score, SCORE.boss + SCORE.grunt, name)
-    assert.equal(types(world).filter((t) => t === 'enemyDown').length, 2, name)
-    assert.equal(types(world).filter((t) => t === 'clear').length, 1, name)
+    assert.equal(countEvents(world, 'enemyDown'), 2, name)
+    assert.equal(countEvents(world, 'clear'), 1, name)
     assert.equal(world.status, 'clear', name)
     assert.equal(boss.dead && grunt.dead, true, name)
   }
@@ -930,8 +931,8 @@ test('보스가 둘 동시에 처치돼도 clear 는 한 번만 나온다', () =
   step(world)
   assert.equal(world.status, 'clear')
   assert.equal(world.score, 2 * SCORE.boss)
-  assert.equal(types(world).filter((t) => t === 'enemyDown').length, 2)
-  assert.equal(types(world).filter((t) => t === 'clear').length, 1)
+  assert.equal(countEvents(world, 'enemyDown'), 2)
+  assert.equal(countEvents(world, 'clear'), 1)
 })
 
 // ── 상태와 안전 ──────────────────────────────────────────────

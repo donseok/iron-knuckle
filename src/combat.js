@@ -70,6 +70,11 @@ export function resolveCombat(world, dt) {
 }
 
 // ── 비공개 ───────────────────────────────────────────────────
+/** 이벤트를 world.events 뒤에 덧붙인다. 위치는 대상 몸 상자의 중앙(bodyCenter)이다 */
+function emit(world, type, center) {
+  world.events.push({ type, x: center.x, y: center.y })
+}
+
 /** 맞을 수 있는 상태인지: 처치되지 않았고 무적이 아니다 */
 function canBeHit(target) {
   return !target.dead && !(target.invuln > 0)
@@ -92,7 +97,7 @@ function hitEnemy(world, attacker, attack, enemy) {
     enemy.stateTime = 0
     enemy.attack = null
   }
-  world.events.push({ type: 'hit', x: center.x, y: center.y })
+  emit(world, 'hit', center)
   if (enemy.hp === 0) defeatEnemy(world, enemy, center)
 }
 
@@ -103,10 +108,10 @@ function defeatEnemy(world, enemy, center) {
   enemy.stateTime = 0
   enemy.attack = null
   world.score += SCORE[enemy.kind] ?? 0
-  world.events.push({ type: 'enemyDown', x: center.x, y: center.y })
+  emit(world, 'enemyDown', center)
   if (enemy.kind === 'boss' && world.status === 'playing') {
     world.status = 'clear'
-    world.events.push({ type: 'clear', x: center.x, y: center.y })
+    emit(world, 'clear', center)
   }
 }
 
@@ -120,7 +125,7 @@ function hurtPlayer(world, damage, vx) {
   player.stateTime = 0
   player.attack = null
   player.invuln = HIT_INVULN
-  world.events.push({ type: 'playerHurt', x: center.x, y: center.y })
+  emit(world, 'playerHurt', center)
   if (player.hp > 0) return
 
   world.lives = Math.max(0, world.lives - 1)
@@ -130,6 +135,6 @@ function hurtPlayer(world, damage, vx) {
   } else {
     player.state = 'down'
     world.status = 'gameover'
-    world.events.push({ type: 'gameover', x: center.x, y: center.y })
+    emit(world, 'gameover', center)
   }
 }
