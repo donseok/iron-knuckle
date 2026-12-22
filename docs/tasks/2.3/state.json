@@ -2,14 +2,14 @@
   "tsk": "2.3",
   "order": "72a25dd4-6573-40ff-8e15-cec04cb5de80",
   "api_base": "https://d-flow-eight.vercel.app",
-  "phase": "refactor",
+  "phase": "reported",
   "baseline": {
     "failures": 0,
     "tests": 50
   },
   "last": {
-    "phase": "verify",
-    "event": "verify.ok"
+    "phase": "report",
+    "event": "done.ok"
   },
   "model": "sonnet"
 }
