@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>아이언 너클 — 그래픽·소리 미리보기</title>
+<style>
+  body { background: #15141a; color: #ddd; font-family: sans-serif; margin: 20px; }
+  canvas { border: 1px solid #555; image-rendering: pixelated; max-width: 100%; }
+  button, select { margin: 2px; padding: 6px 10px; }
+</style>
+</head>
+<body>
+<h1>그래픽·소리 미리보기</h1>
+<p>ES 모듈은 파일을 직접 열면 동작하지 않는다. 리포 루트에서 <code>python3 -m http.server</code> 실행 후 <code>/tools/preview.html</code> 을 연다.</p>
+<h2>캐릭터 (위: 오른쪽 / 아래: 왼쪽)</h2>
+<canvas id="sheet" width="1000" height="860"></canvas>
+<h2>효과음과 배경음악</h2>
+<div id="sounds"></div>
+<h2>장면</h2>
+<select id="status"></select>
+<label>카메라 <input id="camera" type="range" min="0" max="2560" value="0"></label><br>
+<canvas id="scene" width="640" height="360"></canvas>
+<script type="module">
+import { KINDS, STATES, FACINGS, STATUSES, EVENT_TYPES, SCREEN_WIDTH, SCREEN_HEIGHT, GROUND_Y } from '../src/config.js'
+import { drawSprite, drawWorld } from '../src/render.js'
+import { initAudio, playEvents, setMuted, startMusic, stopMusic } from '../src/audio.js'
+import { createWorld, createEntity } from '../src/world.js'
+
+const sheet = document.getElementById('sheet').getContext('2d')
+const scene = document.getElementById('scene').getContext('2d')
+
+function drawSheet(time) {
+  sheet.fillStyle = '#3a3846'
+  sheet.fillRect(0, 0, sheet.canvas.width, sheet.canvas.height)
+  sheet.font = '13px sans-serif'
+  let row = 0
+  for (const kind of KINDS) {
+    for (const facing of FACINGS) {
+      const y = 100 + row * 105
+      let col = 0
+      for (const state of STATES) {
+        const x = 70 + col * 108
+        drawSprite(sheet, kind, state, state === 'walk' ? Math.floor(time * 8) : 0, x, y, facing)
+        sheet.fillStyle = '#ddd'
+        sheet.textAlign = 'center'
+        sheet.fillText(`${kind} ${state}`, x, y + 16)
+        col++
+      }
+      row++
+    }
+  }
+}
+
+const sounds = document.getElementById('sounds')
+function button(text, onClick) {
+  const b = document.createElement('button')
+  b.textContent = text
+  b.addEventListener('click', () => { initAudio(); onClick() })
+  sounds.append(b)
+}
+for (const type of EVENT_TYPES) button(type, () => playEvents([{ type, x: 0, y: 0 }]))
+let muted = false
+button('BGM 시작', () => startMusic())
+button('BGM 정지', () => stopMusic())
+button('음소거 전환', () => { muted = !muted; setMuted(muted) })
+
+const status = document.getElementById('status')
+for (const s of STATUSES) status.add(new Option(s, s))
+status.value = 'playing'
+const camera = document.getElementById('camera')
+
+/** 화면에 네 종류와 투사체를 놓은 예시 world */
+function sample(time) {
+  const cameraX = Number(camera.value)
+  const make = (kind, dx, w, h, extra) => createEntity({ kind, x: cameraX + dx, y: GROUND_Y, w, h, hp: 100, facing: -1, ...extra })
+  return Object.assign(createWorld(), {
+    time,
+    status: status.value,
+    cameraX,
+    score: 1200,
+    bossSpawned: true,
+    player: make('player', 100, 28, 56, { facing: 1, state: 'walk', stateTime: time, hp: 70 }),
+    enemies: [
+      make('grunt', 260, 28, 52, { state: 'walk', stateTime: time }),
+      make('thrower', 370, 28, 52),
+      make('boss', 530, 60, 80, { hp: 60 }),
+    ],
+    projectiles: [{ id: 1, x: cameraX + 220, y: GROUND_Y - 30, vx: -180, vy: 0, w: 10, h: 10, damage: 6, dead: false }],
+  })
+}
+
+function loop(ms) {
+  const time = ms / 1000
+  drawSheet(time)
+  scene.clearRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT)
+  drawWorld(scene, sample(time))
+  requestAnimationFrame(loop)
+}
+requestAnimationFrame(loop)
+</script>
+</body>
+</html>
