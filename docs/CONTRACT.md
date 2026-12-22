@@ -155,6 +155,7 @@
 
 - 피격 시 `state`(`hurt`, `down`), `stateTime = 0`, 넉백 `vx`, `attack.hitIds`, `projectile.dead` 는 2.3 이 바꾼다.
   맞은 entity 가 하던 공격도 2.3 이 지운다(`attack = null`). boss 는 `hp` 만 줄고 넉백·`hurt`·공격 취소가 없다.
+- boss 의 공격 상자만은 몸 앞이 아니라 몸 중심에서 앞쪽으로 뻗는다(너비 = 몸 너비의 절반 + 행동의 너비). 몸에 겹쳐 선 플레이어도 맞아야 한다.
 - `hurt` 에서 복귀하는 일은 플레이어는 2.1, 적은 2.2 가 맡는다.
 - `windup` 은 적이 공격하기 전에 멈춰 서는 준비 동작이다(grunt 0.4초, boss 0.8초). 2.2 가 넣고, 2.4 가 예고 동작을 그릴 때 읽는다. 플레이어는 쓰지 않는다.
 - `stateTime` 은 플레이어는 2.1, 적은 2.2 가 늘린다. `world.time` 은 3.1 이 늘린다.
@@ -189,12 +190,12 @@
 | `DAMAGE.punch` | 10 | 펀치 공격력 |
 | `DAMAGE.kick` | 15 | 킥 공격력 |
 | `DAMAGE.jumpkick` | 20 | 점프킥 공격력 |
-| `ENEMIES.grunt.hp` | 30 | grunt 체력 |
+| `ENEMIES.grunt.hp` | 100 | grunt 체력 |
 | `ENEMIES.grunt.speed` | 70 | grunt 이동 속도(px/초) |
 | `ENEMIES.grunt.damage` | 8 | grunt 공격력 |
 | `ENEMIES.thrower.hp` | 20 | thrower 체력 |
 | `ENEMIES.thrower.projectileDamage` | 6 | thrower 투사체 공격력 |
-| `ENEMIES.boss.hp` | 300 | boss 체력 |
+| `ENEMIES.boss.hp` | 420 | boss 체력 |
 | `ENEMIES.boss.damage` | 15 | boss 공격력 |
 | `SCORE.grunt` | 100 | grunt 처치 점수 |
 | `SCORE.thrower` | 150 | thrower 처치 점수 |

@@ -160,6 +160,17 @@ function placeBox(e, up) {
   box.y = e.y - up - box.h / 2
 }
 
+/**
+ * boss 의 공격 상자는 몸 중심에서 앞으로 뻗는다 — 몸 앞에만 붙이면 몸에 겹쳐 선 플레이어가 영영 안 맞는다.
+ * 매 프레임 불리므로 너비는 누적하지 않고 정의값에서 다시 계산한다
+ */
+function placeBossBox(e, def) {
+  const box = e.attack.box
+  box.w = def.w + e.w / 2
+  box.x = e.facing === 1 ? e.x : e.x - box.w
+  box.y = e.y - def.up - box.h / 2
+}
+
 // ── grunt ────────────────────────────────────────────────────
 function updateGrunt(world, e, brain, dt) {
   face(e, world.player)
@@ -266,7 +277,7 @@ function updateBoss(world, e, brain, dt) {
   e.vx = e.facing * def.speed
   setState(e, def.state)
   move(e, dt)
-  placeBox(e, def.up)
+  placeBossBox(e, def)
   // 월드 끝에 닿은 프레임까지는 판정이 살아 있고, 다음 프레임에 끝난다
   if (e.vx !== 0 && (e.x <= e.w / 2 || e.x >= WORLD_WIDTH - e.w / 2)) brain.timer = def.duration
 }

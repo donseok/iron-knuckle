@@ -381,16 +381,16 @@ test('B4 상자·damage·새 id, 월드 끝에서 돌진 종료', () => {
   const charge = b.attack
   assert.equal(charge.damage, ENEMIES.boss.damage)
   assert.deepEqual(charge.hitIds, [])
-  near(charge.box.x, b.x - 30 - 30)
-  assert.deepEqual([charge.box.y, charge.box.w, charge.box.h], [GROUND_Y - 70, 30, 60])
+  near(charge.box.x, b.x - 60) // 왼쪽을 본다: 몸 중심(30) 앞에 돌진 상자 30
+  assert.deepEqual([charge.box.y, charge.box.w, charge.box.h], [GROUND_Y - 70, 60, 60])
   charge.hitIds.push(1)
   until(ctx, 384)
   const slam = b.attack
   assert.notEqual(slam.id, charge.id)
   assert.deepEqual(slam.hitIds, [])
   assert.equal(slam.damage, ENEMIES.boss.damage)
-  near(slam.box.x, b.x - 30 - 56)
-  assert.deepEqual([slam.box.y, slam.box.w, slam.box.h], [GROUND_Y - 60, 56, 60])
+  near(slam.box.x, b.x - 86) // 몸 중심(30) 앞에 내려치기 상자 56
+  assert.deepEqual([slam.box.y, slam.box.w, slam.box.h], [GROUND_Y - 60, 86, 60])
 
   const edge = bossFight(ENEMIES.boss.hp, 100, 40)
   until(edge, 200)
@@ -399,12 +399,12 @@ test('B4 상자·damage·새 id, 월드 끝에서 돌진 종료', () => {
 })
 
 test('B5 hp 50% 이하(같음 포함)는 간격 1.3초', () => {
-  const one = bossFight(151)
+  const one = bossFight(ENEMIES.boss.hp / 2 + 1)
   until(one, 126)
   assert.equal(one.b.attack, null)
   until(one, 168)
   assert.ok(one.b.attack)
-  const two = bossFight(150)
+  const two = bossFight(ENEMIES.boss.hp / 2)
   until(two, 125)
   assert.equal(two.b.attack, null)
   until(two, 126)
@@ -412,12 +412,12 @@ test('B5 hp 50% 이하(같음 포함)는 간격 1.3초', () => {
 })
 
 test('B6 2페이즈 행동마다 투사체 3발과 throw, 1페이즈에는 없다', () => {
-  const one = bossFight(151)
+  const one = bossFight(ENEMIES.boss.hp / 2 + 1)
   until(one, 600)
   assert.equal(one.world.projectiles.length, 0)
   assert.equal(events(one.world, 'throw').length, 0)
 
-  const two = bossFight(150)
+  const two = bossFight(ENEMIES.boss.hp / 2)
   until(two, 125)
   assert.equal(two.world.projectiles.length, 0)
   until(two, 126)
@@ -643,4 +643,19 @@ test('P2 보스의 대기는 idle, 준비 0.8초는 windup 으로 드러난다',
   assert.deepEqual([...new Set(seen.slice(1, 120))], ['idle'])
   assert.deepEqual([...new Set(seen.slice(120, 168))], ['windup'])
   assert.equal(seen[168], 'walk')
+})
+
+test('B8 보스 상자는 오른쪽을 볼 때 몸 중심에서 시작하고 여러 프레임에 걸쳐 커지지 않는다', () => {
+  const world = setup(700)
+  world.bossSpawned = true
+  const b = addEnemy(world, 'boss', { x: 400 })
+  const widths = new Set()
+  for (let i = 0; i < 168 + 40; i++) {
+    run(world, 1)
+    if (!b.attack) continue
+    assert.equal(b.facing, 1)
+    near(b.attack.box.x, b.x)
+    widths.add(b.attack.box.w)
+  }
+  assert.deepEqual([...widths], [60])
 })

@@ -45,9 +45,9 @@ export const DAMAGE = Object.freeze({
 })
 
 export const ENEMIES = Object.freeze({
-  grunt: Object.freeze({ hp: 30, speed: 70, damage: 8 }),
+  grunt: Object.freeze({ hp: 100, speed: 70, damage: 8 }),
   thrower: Object.freeze({ hp: 20, projectileDamage: 6 }),
-  boss: Object.freeze({ hp: 300, damage: 15 }),
+  boss: Object.freeze({ hp: 420, damage: 15 }),
 })
 
 /** 적을 처치했을 때 얻는 점수 */
