@@ -7,10 +7,14 @@ const ENEMY_KINDS = ['grunt', 'thrower', 'boss']
 const SIZE = { player: PLAYER.h, grunt: 52, thrower: 52, boss: 80 }
 const framesOf = (kind) => Object.values(SPRITES[kind].frames).flat()
 
+/** windup 은 적만 쓰는 준비 동작이다(CONTRACT 「책임 보충」). 플레이어 state 는 나머지 9개다 */
+const PLAYER_STATES = STATES.filter((s) => s !== 'windup')
+
 test('S1 player 는 9개 state 전부 전용 프레임이 있다', () => {
-  for (const s of STATES) assert.ok(SPRITES.player.frames[s]?.length >= 1, s)
-  const all = STATES.map((s) => SPRITES.player.frames[s][0].join('\n'))
-  assert.equal(new Set(all).size, STATES.length)
+  assert.equal(PLAYER_STATES.length, 9)
+  for (const s of PLAYER_STATES) assert.ok(SPRITES.player.frames[s]?.length >= 1, s)
+  const all = PLAYER_STATES.map((s) => SPRITES.player.frames[s][0].join('\n'))
+  assert.equal(new Set(all).size, PLAYER_STATES.length)
 })
 
 test('S2 적 3종은 idle·walk·punch·hurt·down 전용 그림이 있다', () => {

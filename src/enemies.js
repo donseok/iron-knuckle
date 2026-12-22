@@ -1,7 +1,7 @@
 // 적·보스 AI(작업 2.2): 등장, 이동, 공격, 투사체, 제거. 규격은 docs/CONTRACT.md 가 정본이다.
 // 플레이어 값과 hp·dead·invuln·score·lives·status 는 읽기만 한다(2.3 의 몫). 난수와 벽시계를 쓰지 않는다.
 // 브라우저 전용 객체(window, document)를 쓰지 않는다 — Node 에서도 불러온다.
-import { GROUND_Y, WORLD_WIDTH, SCREEN_WIDTH, ENEMIES } from './config.js'
+import { GROUND_Y, WORLD_WIDTH, SCREEN_WIDTH, ENEMIES, HURT } from './config.js'
 import { createEntity, nextId } from './world.js'
 
 /** 등장 표: 플레이어 x 가 at 이상이 되면 한 번 등장한다 */
@@ -23,13 +23,12 @@ const SIZE = Object.freeze({
   thrower: Object.freeze({ w: 28, h: 52 }),
   boss: Object.freeze({ w: 60, h: 80 }),
 })
-const HURT_TIME = 0.3
-const HURT_DECEL = 600
 const REMOVE_TIME = 0.6
 /** up 은 발(y)에서 상자 세로 중심까지의 높이 */
 const GRUNT = Object.freeze({ reach: 36, windup: 0.4, active: 0.1, recovery: 1.0, w: 24, h: 16, up: 30, knockback: 120 })
 const THROWER = Object.freeze({ near: 180, far: 240, speed: 60, period: 2.0 })
-const SHOT = Object.freeze({ size: 10, speed: 180, up: 30, spread: 60 })
+/** up 은 발(y)에서 투사체 중심까지의 높이. 39~49 를 지나므로 앉으면(PLAYER.crouchH 36) 머리 위로 지나간다 */
+const SHOT = Object.freeze({ size: 10, speed: 180, up: 44, spread: 60 })
 const BOSS = Object.freeze({ interval: 2.0, fastInterval: 1.3, windup: 0.8 })
 const BOSS_MOVES = Object.freeze({
   charge: Object.freeze({ duration: 0.8, speed: 220, w: 30, h: 60, up: 40, knockback: 260, state: 'walk', next: 'slam' }),
@@ -126,10 +125,10 @@ function recover(e, brain, dt) {
   e.attack = null
   brain.phase = 'move'
   brain.timer = 0
-  const step = HURT_DECEL * dt
+  const step = HURT.decel * dt
   e.vx = Math.abs(e.vx) <= step ? 0 : e.vx - Math.sign(e.vx) * step
   move(e, dt)
-  if (e.stateTime >= HURT_TIME - EPS) setState(e, 'idle')
+  if (e.stateTime >= HURT.time - EPS) setState(e, 'idle')
 }
 
 function setState(e, state) {
@@ -173,7 +172,7 @@ function updateGrunt(world, e, brain, dt) {
   if (distance <= GRUNT.reach + EPS) {
     brain.phase = 'attack'
     brain.timer = 0
-    return rest(e)
+    return prepare(e)
   }
   // 36 을 넘어 지나치지 않는다
   e.vx = e.facing * Math.min(ENEMIES.grunt.speed, (distance - GRUNT.reach) / dt)
@@ -183,7 +182,8 @@ function updateGrunt(world, e, brain, dt) {
 
 /** 공격 중: 준비 → 판정 → 대기 */
 function swing(e, t) {
-  if (t < GRUNT.windup - EPS || t >= GRUNT.windup + GRUNT.active - EPS) return rest(e)
+  if (t < GRUNT.windup - EPS) return prepare(e)
+  if (t >= GRUNT.windup + GRUNT.active - EPS) return rest(e)
   e.vx = 0
   e.attack ??= newAttack(ENEMIES.grunt.damage, GRUNT.knockback, GRUNT.w, GRUNT.h)
   placeBox(e, GRUNT.up)
@@ -240,13 +240,14 @@ function updateBoss(world, e, brain, dt) {
     if (brain.timer >= (enraged ? BOSS.fastInterval : BOSS.interval) - EPS) {
       brain.phase = 'windup'
       brain.timer = 0
+      return prepare(e)
     }
     return rest(e)
   }
 
   const def = BOSS_MOVES[brain.move]
   if (brain.phase === 'windup') {
-    if (brain.timer < BOSS.windup - EPS) return rest(e)
+    if (brain.timer < BOSS.windup - EPS) return prepare(e)
     brain.phase = 'act'
     brain.timer = 0
     e.attack = newAttack(ENEMIES.boss.damage, def.knockback, def.w, def.h)
@@ -274,4 +275,10 @@ function updateBoss(world, e, brain, dt) {
 function rest(e) {
   stop(e)
   setState(e, 'idle')
+}
+
+/** 공격 준비: 제자리에 멈추고 windup 으로 드러낸다 — 그리기(2.4)가 예고 동작을 그릴 수 있다 */
+function prepare(e) {
+  stop(e)
+  setState(e, 'windup')
 }

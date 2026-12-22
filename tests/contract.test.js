@@ -56,3 +56,8 @@ test('CONTRACT.md 가 열거 값을 모두 적고 있다', () => {
     for (const value of config[name]) assert.ok(doc.includes(value), name + ' 의 ' + value + ' 가 CONTRACT.md 에 없다')
   }
 })
+
+test('npm test 는 규격대로 node --test 다(폴더 인자는 Node 21·22 에서 실패한다)', () => {
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+  assert.equal(pkg.scripts.test, 'node --test')
+})

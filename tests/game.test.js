@@ -1028,7 +1028,8 @@ test('W5 package.json 과 README', () => {
   assert.equal(pkg.scripts.start, 'node scripts/serve.mjs')
   assert.equal(typeof pkg.scripts.smoke, 'string')
   assert.ok(pkg.scripts.smoke.length > 0)
-  assert.equal(pkg.scripts.test, 'node --test tests/')
+  // 'node --test tests/' 는 Node 22 에서 디렉터리를 모듈로 읽어 실패한다. 인자 없이 tests/*.test.js 를 찾게 한다
+  assert.equal(pkg.scripts.test, 'node --test')
   assert.equal(pkg.dependencies, undefined)
   assert.equal(pkg.devDependencies, undefined)
   const readme = read('README.md')

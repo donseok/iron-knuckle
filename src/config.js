@@ -19,6 +19,8 @@ export const PLAYER = Object.freeze({
   lives: 3,
   w: 28,
   h: 56,
+  /** 앉았을 때(state 가 crouch) 몸 상자의 높이. 판정(2.3)과 그리기(2.4)가 같이 쓴다 */
+  crouchH: 36,
   /** 걷기 속도(px/초) */
   speed: 140,
   /** 점프 시작 vy(px/초). 위로 뛰므로 음수 */
@@ -27,6 +29,14 @@ export const PLAYER = Object.freeze({
 
 /** 중력 가속도(px/초²) */
 export const GRAVITY = 1200
+
+/** 맞은 뒤 멈춤. 플레이어(2.1)와 적(2.2)이 같은 값으로 복귀하고, 그리기(2.4)가 같은 길이로 그린다 */
+export const HURT = Object.freeze({
+  /** hurt 에서 돌아오기까지(초) */
+  time: 0.3,
+  /** hurt·down 동안 넉백 vx 를 줄이는 감속도(px/초²) */
+  decel: 600,
+})
 
 export const DAMAGE = Object.freeze({
   punch: 10,
@@ -50,7 +60,8 @@ export const SCORE = Object.freeze({
 // ── 열거 값 ──────────────────────────────────────────────────
 export const KINDS = Object.freeze(['player', 'grunt', 'thrower', 'boss'])
 export const FACINGS = Object.freeze([1, -1])
-export const STATES = Object.freeze(['idle', 'walk', 'jump', 'crouch', 'punch', 'kick', 'jumpkick', 'hurt', 'down'])
+/** windup 은 적이 공격하기 전에 멈춰 서는 준비 동작이다(grunt 0.4초, boss 0.8초). 플레이어는 쓰지 않는다 */
+export const STATES = Object.freeze(['idle', 'walk', 'jump', 'crouch', 'punch', 'kick', 'jumpkick', 'hurt', 'down', 'windup'])
 export const STATUSES = Object.freeze(['title', 'playing', 'paused', 'clear', 'gameover'])
 export const EVENT_TYPES = Object.freeze([
   'punch', 'kick', 'jump', 'throw', 'hit', 'playerHurt', 'enemyDown', 'bossSpawn', 'clear', 'gameover',
