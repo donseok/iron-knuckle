@@ -1,0 +1,17 @@
+{
+  "tsk": "2.2",
+  "order": "2e19171c-a9ba-4aa7-9389-8d83abdcf9a6",
+  "api_base": "https://d-flow-eight.vercel.app",
+  "phase": "design",
+  "baseline": {
+    "failures": 0,
+    "tests": 50,
+    "command": "node --test tests/*.test.js",
+    "note": "npm test 는 Node 22 에서 node --test tests/ 가 폴더를 못 받아 기존부터 실패(1.1 package.json, 이 작업과 무관)"
+  },
+  "last": {
+    "phase": "claim",
+    "event": "claim.ok"
+  },
+  "model": "sonnet"
+}
