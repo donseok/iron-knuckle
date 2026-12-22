@@ -52,7 +52,8 @@ export const SCORE = Object.freeze({
 // ── 열거 값 ──────────────────────────────────────────────────
 export const KINDS = Object.freeze(['player', 'grunt', 'thrower', 'boss'])
 export const FACINGS = Object.freeze([1, -1])
-export const STATES = Object.freeze(['idle', 'walk', 'jump', 'crouch', 'punch', 'kick', 'jumpkick', 'hurt', 'down'])
+/** windup 은 적이 공격하기 전에 멈춰 서는 준비 동작이다(grunt 0.4초, boss 0.8초). 플레이어는 쓰지 않는다 */
+export const STATES = Object.freeze(['idle', 'walk', 'jump', 'crouch', 'punch', 'kick', 'jumpkick', 'hurt', 'down', 'windup'])
 export const STATUSES = Object.freeze(['title', 'playing', 'paused', 'clear', 'gameover'])
 export const EVENT_TYPES = Object.freeze([
   'punch', 'kick', 'jump', 'throw', 'hit', 'playerHurt', 'enemyDown', 'bossSpawn', 'clear', 'gameover',

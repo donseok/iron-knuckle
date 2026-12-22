@@ -174,7 +174,7 @@ function updateGrunt(world, e, brain, dt) {
   if (distance <= GRUNT.reach + EPS) {
     brain.phase = 'attack'
     brain.timer = 0
-    return rest(e)
+    return prepare(e)
   }
   // 36 을 넘어 지나치지 않는다
   e.vx = e.facing * Math.min(ENEMIES.grunt.speed, (distance - GRUNT.reach) / dt)
@@ -184,7 +184,8 @@ function updateGrunt(world, e, brain, dt) {
 
 /** 공격 중: 준비 → 판정 → 대기 */
 function swing(e, t) {
-  if (t < GRUNT.windup - EPS || t >= GRUNT.windup + GRUNT.active - EPS) return rest(e)
+  if (t < GRUNT.windup - EPS) return prepare(e)
+  if (t >= GRUNT.windup + GRUNT.active - EPS) return rest(e)
   e.vx = 0
   e.attack ??= newAttack(ENEMIES.grunt.damage, GRUNT.knockback, GRUNT.w, GRUNT.h)
   placeBox(e, GRUNT.up)
@@ -241,13 +242,14 @@ function updateBoss(world, e, brain, dt) {
     if (brain.timer >= (enraged ? BOSS.fastInterval : BOSS.interval) - EPS) {
       brain.phase = 'windup'
       brain.timer = 0
+      return prepare(e)
     }
     return rest(e)
   }
 
   const def = BOSS_MOVES[brain.move]
   if (brain.phase === 'windup') {
-    if (brain.timer < BOSS.windup - EPS) return rest(e)
+    if (brain.timer < BOSS.windup - EPS) return prepare(e)
     brain.phase = 'act'
     brain.timer = 0
     e.attack = newAttack(ENEMIES.boss.damage, def.knockback, def.w, def.h)
@@ -275,4 +277,10 @@ function updateBoss(world, e, brain, dt) {
 function rest(e) {
   stop(e)
   setState(e, 'idle')
+}
+
+/** 공격 준비: 제자리에 멈추고 windup 으로 드러낸다 — 그리기(2.4)가 예고 동작을 그릴 수 있다 */
+function prepare(e) {
+  stop(e)
+  setState(e, 'windup')
 }

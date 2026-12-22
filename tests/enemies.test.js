@@ -126,7 +126,7 @@ test('G2 36 밖에서는 공격하지 않고 36 에서 멈춰 준비한다', () 
   near(e.x, 136)
   assert.equal(e.state, 'walk')
   run(world, 1)
-  assert.equal(e.state, 'idle')
+  assert.equal(e.state, 'windup')
   near(e.x, 136)
   assert.equal(e.attack, null)
   run(world, 24)
@@ -347,7 +347,7 @@ test('B3 준비 뒤 돌진과 내려치기를 번갈아 쓴다', () => {
   until(ctx, 167)
   assert.equal(b.attack, null)
   assert.equal(b.x, 400)
-  assert.equal(b.state, 'idle')
+  assert.equal(b.state, 'windup')
   assert.equal(b.facing, -1)
   until(ctx, 168) // 2.0 + 0.8초
   assert.equal(b.attack.active, true)
@@ -442,7 +442,7 @@ test('B7 hurt 여도 타이머와 돌진이 끊기지 않고 state 가 복귀한
   until(ctx, 150)
   hit()
   until(ctx, 151)
-  assert.equal(b.state, 'idle')
+  assert.equal(b.state, 'windup')
   assert.equal(b.x, 400)
   until(ctx, 168)
   assert.equal(b.attack.active, true)
@@ -617,4 +617,30 @@ test('R1c dead 인 적의 state 는 건드리지 않는다(down 으로 바꾸는
   const e = addEnemy(world, 'grunt', { x: 400, dead: true })
   run(world, 10)
   assert.equal(e.state, 'idle')
+})
+
+// ── 준비 동작 ────────────────────────────────────────────────
+test('P1 grunt 의 준비 0.4초는 windup, 판정은 punch, 대기는 idle 로 드러난다', () => {
+  const world = setup(100)
+  const e = addEnemy(world, 'grunt', { x: 130 })
+  const seen = []
+  for (let n = 0; n <= 60; n++) {
+    run(world, 1)
+    seen[n] = e.state
+  }
+  assert.deepEqual([...new Set(seen.slice(0, 24))], ['windup'])
+  assert.deepEqual([...new Set(seen.slice(24, 30))], ['punch'])
+  assert.deepEqual([...new Set(seen.slice(30))], ['idle'])
+})
+
+test('P2 보스의 대기는 idle, 준비 0.8초는 windup 으로 드러난다', () => {
+  const ctx = bossFight()
+  const seen = []
+  for (let n = 1; n <= 168; n++) {
+    until(ctx, n)
+    seen[n] = ctx.b.state
+  }
+  assert.deepEqual([...new Set(seen.slice(1, 120))], ['idle'])
+  assert.deepEqual([...new Set(seen.slice(120, 168))], ['windup'])
+  assert.equal(seen[168], 'walk')
 })

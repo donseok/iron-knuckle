@@ -39,7 +39,7 @@ test('열거 값이 규격과 같다', () => {
   assert.deepEqual(config.KINDS, ['player', 'grunt', 'thrower', 'boss'])
   assert.deepEqual(config.FACINGS, [1, -1])
   assert.deepEqual(config.STATES,
-    ['idle', 'walk', 'jump', 'crouch', 'punch', 'kick', 'jumpkick', 'hurt', 'down'])
+    ['idle', 'walk', 'jump', 'crouch', 'punch', 'kick', 'jumpkick', 'hurt', 'down', 'windup'])
   assert.deepEqual(config.STATUSES, ['title', 'playing', 'paused', 'clear', 'gameover'])
   assert.deepEqual(config.EVENT_TYPES,
     ['punch', 'kick', 'jump', 'throw', 'hit', 'playerHurt', 'enemyDown', 'bossSpawn', 'clear', 'gameover'])

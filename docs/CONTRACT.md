@@ -42,7 +42,7 @@
 | `w`, `h` | 몸 상자 크기 | 0, 0 |
 | `facing` | `1` \| `-1` | 1 |
 | `hp`, `maxHp` | 체력, 최대 체력 | 0, (넘긴 `hp`) |
-| `state` | `idle` \| `walk` \| `jump` \| `crouch` \| `punch` \| `kick` \| `jumpkick` \| `hurt` \| `down` | `idle` |
+| `state` | `idle` \| `walk` \| `jump` \| `crouch` \| `punch` \| `kick` \| `jumpkick` \| `hurt` \| `down` \| `windup` | `idle` |
 | `stateTime` | 지금 state 에 들어온 뒤 지난 시간(초) | 0 |
 | `attack` | 진행 중인 공격. 없으면 `null` | `null` |
 | `invuln` | 남은 무적 시간(초). 0 이면 맞는다 | 0 |
@@ -154,6 +154,7 @@
 
 - 피격 시 `state`(`hurt`, `down`), `stateTime = 0`, 넉백 `vx`, `attack.hitIds`, `projectile.dead` 는 2.3 이 바꾼다.
 - `hurt` 에서 복귀하는 일은 플레이어는 2.1, 적은 2.2 가 맡는다.
+- `windup` 은 적이 공격하기 전에 멈춰 서는 준비 동작이다(grunt 0.4초, boss 0.8초). 2.2 가 넣고, 2.4 가 예고 동작을 그릴 때 읽는다. 플레이어는 쓰지 않는다.
 - `stateTime` 은 플레이어는 2.1, 적은 2.2 가 늘린다. `world.time` 은 3.1 이 늘린다.
 - 적과 투사체의 생성, 이동, 제거와 `bossSpawned` 는 2.2 가 맡는다. 처치된(`dead`) 적과 `dead` 인 투사체를 배열에서 빼는 일도 2.2 다.
 - `hp`, `score`, `lives`, `invuln`, `dead` 와 `clear`/`gameover` 전환은 2.3 만 바꾼다. `invuln` 을 `dt` 만큼 줄이는 일도 2.3 이다.
