@@ -2,16 +2,17 @@
   "tsk": "3.1",
   "order": "25436068-8234-4110-809d-91833d43d208",
   "api_base": "https://d-flow-eight.vercel.app",
-  "phase": "build",
+  "phase": "verify",
   "branch_base": "f262ab648fa0d5290a0539f85ff25ec27fdffd66",
   "risk": "선행 2.3(72a25dd4)·2.4(3c9b73ee) 승인 대기 위에 쌓음 — 선행 반려 시 재작업",
   "baseline": {
     "failures": 0,
-    "tests": 176
+    "tests": 176,
+    "tests_after_build": 250
   },
   "last": {
-    "phase": "design",
-    "event": "design.ok"
+    "phase": "build",
+    "event": "build.ok"
   },
-  "model": "sonnet"
+  "model": "haiku"
 }
